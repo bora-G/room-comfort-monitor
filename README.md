@@ -42,6 +42,25 @@ In the sidebar, choose **DEMO (simulated data)** and press **Connect**.
 
 ESP32 ADC pins accept at most 3.3 V. If your MQ135 module is powered from 5 V, use a voltage divider on its analog output.
 
+### Microphone power filter
+
+The MAX4466 also amplifies noise on its supply line, so it is powered through a simple RC low-pass filter:
+
+- **In series:** a 100 Ω resistor between the ESP32's 3.3 V pin and the MAX4466's VCC
+- **In parallel, between VCC and GND:** a 220 µF electrolytic capacitor and a 100 nF ceramic capacitor (marked `104`), placed close to the module
+
+```
+ESP32 3.3V ──[100 Ω]──┬─────────┬── MAX4466 VCC
+                      │ +       │
+                    220 µF    100 nF
+                      │ −       │
+ESP32 GND ────────────┴─────────┴── MAX4466 GND
+
+MAX4466 OUT ── GPIO32
+```
+
+The electrolytic capacitor is polarized: its positive (longer) leg goes to VCC and the striped leg to GND. Run the module's ground wire directly to an ESP32 GND pin.
+
 ## Setting up the ESP32
 
 1. In the Arduino IDE, install the ESP32 board package and the libraries **DHT sensor library** and **Adafruit Unified Sensor**.
