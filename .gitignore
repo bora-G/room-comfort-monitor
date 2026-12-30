@@ -1,0 +1,21 @@
+# Wi-Fi credentials
+secrets.h
+
+# Recordings and local calibration
+dashboard/veriler/*.csv
+dashboard/kalibrasyon.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Arduino
+build/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
