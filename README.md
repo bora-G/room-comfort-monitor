@@ -72,7 +72,7 @@ No shared network? Set `USE_ESP32_AP` to `true` in the sketch and connect the co
 
 The air score appears after the MQ135's 2-minute warm-up.
 
-## Comfort score
+## Comfort score Table
 
 The score is the weighted mean of six sub-scores. If a sensor gives no value, it is dropped and the remaining weights are rescaled.
 
